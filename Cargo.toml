@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/applet",
+  "crates/bar",
+  "crates/battery_applet",
+  "crates/hyprland_applet",
+  "crates/power_applet",
+  "crates/theme",
+  "crates/time_applet",
+  "crates/volume_applet",
+  "crates/widgets",
+]
+
+[workspace.dependencies]
+iced = { path = "../iced", features = [
+  "wayland",
+  "tokio",
+  "tiny-skia",
+  "svg",
+  "canvas",
+  "advanced",
+], default-features = false }
+iced_winit = { path = "../iced/winit", features = [
+  "wayland",
+  "program",
+], default-features = false }
+wayland-client = "0.31.11"
+wayland-protocols = "0.32.9"
+futures-lite = "2.6.1"
+tokio = { version = "1.47.1", features = ["full"] }
+tokio-stream = { version = "0.1.17" }
+zbus = { version = "5.10.0", default-features = false, features = ["tokio"] }
+
+applet = { path = "crates/applet" }
+widgets = { path = "crates/widgets" }
+theme = { path = "crates/theme" }

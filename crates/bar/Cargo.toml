@@ -1,0 +1,20 @@
+[package]
+name = "bar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced.workspace = true
+iced_winit.workspace = true
+applet.workspace = true
+wayland-client.workspace = true
+wayland-protocols.workspace = true
+
+time_applet = { path = "../time_applet" }
+hyprland_applet = { path = "../hyprland_applet" }
+power_applet = { path = "../power_applet" }
+battery_applet = { path = "../battery_applet" }
+volume_applet = { path = "../volume_applet" }
+theme = { path = "../theme" }
+
+tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }

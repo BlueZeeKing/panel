@@ -1,0 +1,13 @@
+[package]
+name = "applet"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced.workspace = true
+theme.workspace = true
+iced_winit.workspace = true
+zbus.workspace = true
+tokio.workspace = true
+
+impl-trait-for-tuples = "0.2.3"

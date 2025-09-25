@@ -1,0 +1,16 @@
+[package]
+name = "volume_applet"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced.workspace = true
+iced_winit.workspace = true
+applet.workspace = true
+widgets.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+wayland-protocols.workspace = true
+astal-wp = { path = "../../../astal-wp" }
+glib = { git = "https://github.com/gtk-rs/gtk-rs-core", features = ["v2_84"] }
+tracing = "0.1.41"
