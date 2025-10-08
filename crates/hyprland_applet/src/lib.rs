@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use applet::{Applet, PALETTE};
-use futures_lite::{stream, StreamExt};
+use futures_lite::StreamExt;
 use hyprland::{
     event_listener::Event,
     shared::{Address, HyprData, WorkspaceId},
@@ -14,6 +14,7 @@ use iced::{
 use render::{HyprlandRenderer, SPACING, WIDTH};
 
 pub mod render;
+mod stream;
 
 #[derive(Debug, Clone)]
 pub enum Message {
@@ -272,9 +273,8 @@ impl Applet for Hyprland {
 
     fn subscription(&self) -> Subscription<Message> {
         Subscription::run(|| {
-            stream::once_future(DataState::initial()).chain(
-                hyprland::event_listener::EventStream::new()
-                    .filter_map(|value| value.inspect_err(|err| eprintln!("{:#?}", err)).ok())
+            futures_lite::stream::once_future(DataState::initial()).chain(
+                stream::RestartingEventStream::default()
                     .then(|event| async move {
                         if should_refetch(&event) {
                             Some(Message::HyprlandState(DataState::new().await.ok()?))
