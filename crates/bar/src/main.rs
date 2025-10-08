@@ -18,7 +18,7 @@ use iced::{
 };
 use iced_winit::{
     commands::subsurface::{Anchor, KeyboardInteractivity, Layer},
-    Program,
+    graphics, Program,
 };
 use tracing_subscriber::{fmt, EnvFilter};
 use wayland_client::protocol::wl_output::WlOutput;
@@ -169,7 +169,10 @@ fn main() -> Result<(), iced_winit::Error> {
         <iced::Renderer as iced_winit::graphics::compositor::Default>::Compositor,
     >(
         Default::default(),
-        Default::default(),
+        graphics::Settings {
+            antialiasing: Some(graphics::Antialiasing::MSAAx8),
+            ..Default::default()
+        },
         Default::default(),
         (),
     )

@@ -16,7 +16,7 @@ members = [
 iced = { path = "../iced", features = [
   "wayland",
   "tokio",
-  "tiny-skia",
+  "wgpu",
   "svg",
   "canvas",
   "advanced",
