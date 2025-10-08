@@ -25,7 +25,11 @@ use wayland_client::protocol::wl_output::WlOutput;
 
 type Left = (power_applet::Power, hyprland_applet::Hyprland);
 type Center = time_applet::Time;
-type Right = (volume_applet::Volume, battery_applet::Battery);
+type Right = (
+    tray_applet::App,
+    volume_applet::Volume,
+    battery_applet::Battery,
+);
 
 struct State {
     bars: HashMap<Id, String>,

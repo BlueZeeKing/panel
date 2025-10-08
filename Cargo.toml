@@ -9,6 +9,7 @@ members = [
   "crates/theme",
   "crates/time_applet",
   "crates/volume_applet",
+  "crates/tray_applet",
   "crates/widgets",
 ]
 
@@ -18,6 +19,7 @@ iced = { path = "../iced", features = [
   "tokio",
   "wgpu",
   "svg",
+  "image",
   "canvas",
   "advanced",
 ], default-features = false }

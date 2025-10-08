@@ -15,6 +15,7 @@ hyprland_applet = { path = "../hyprland_applet" }
 power_applet = { path = "../power_applet" }
 battery_applet = { path = "../battery_applet" }
 volume_applet = { path = "../volume_applet" }
+tray_applet = { path = "../tray_applet" }
 theme = { path = "../theme" }
 
 tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }

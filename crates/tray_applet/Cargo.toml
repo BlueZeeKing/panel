@@ -1,0 +1,16 @@
+[package]
+name = "tray_applet"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[dependencies]
+iced.workspace = true
+applet.workspace = true
+widgets.workspace = true
+iced_winit.workspace = true
+serde = { version = "1.0.228", features = ["derive"] }
+tokio.workspace = true
+zbus.workspace = true
+futures-lite.workspace = true
+wayland-protocols.workspace = true
