@@ -10,6 +10,7 @@ use iced::core::window;
 use iced::core::{
     self, Clipboard, Element, Event, Layout, Length, Pixels, Rectangle, Shell, Size, Vector, Widget,
 };
+use iced::Limits;
 use iced::Point;
 
 /// A widget that can generate messages when its content pops in and out of view.
@@ -19,6 +20,8 @@ use iced::Point;
 pub struct Sensor<'a, Func, Key, Message, Theme = iced::Theme, Renderer = iced::Renderer> {
     content: Element<'a, Message, Theme, Renderer>,
     key: Key,
+    apply_height_limit: bool,
+    apply_width_limit: bool,
     on_bounds: Option<Func>,
 }
 
@@ -32,6 +35,8 @@ where
         Self {
             content: content.into(),
             key: (),
+            apply_height_limit: true,
+            apply_width_limit: true,
             on_bounds: None,
         }
     }
@@ -52,6 +57,16 @@ where
         self
     }
 
+    pub fn apply_width_limit(mut self, apply_width_limit: bool) -> Self {
+        self.apply_width_limit = apply_width_limit;
+        self
+    }
+
+    pub fn apply_height_limit(mut self, apply_height_limit: bool) -> Self {
+        self.apply_height_limit = apply_height_limit;
+        self
+    }
+
     /// Sets the key of the [`Sensor`] widget, for continuity.
     ///
     /// If the key changes, the [`Sensor`] widget will trigger again.
@@ -63,6 +78,8 @@ where
             content: self.content,
             key: OwnedKey(key),
             on_bounds: self.on_bounds,
+            apply_width_limit: self.apply_width_limit,
+            apply_height_limit: self.apply_height_limit,
         }
     }
 
@@ -78,6 +95,8 @@ where
             content: self.content,
             key,
             on_bounds: self.on_bounds,
+            apply_width_limit: self.apply_width_limit,
+            apply_height_limit: self.apply_height_limit,
         }
     }
 }
@@ -175,9 +194,25 @@ where
         renderer: &Renderer,
         limits: &layout::Limits,
     ) -> layout::Node {
+        let limits = Limits::new(
+            limits.min(),
+            Size::new(
+                if self.apply_width_limit {
+                    limits.max().width
+                } else {
+                    f32::INFINITY
+                },
+                if self.apply_height_limit {
+                    limits.max().height
+                } else {
+                    f32::INFINITY
+                },
+            ),
+        );
+
         self.content
             .as_widget()
-            .layout(&mut tree.children[0], renderer, limits)
+            .layout(&mut tree.children[0], renderer, &limits)
     }
 
     fn draw(

@@ -145,3 +145,15 @@ pub async fn get_system_connection() -> &'static Connection {
         })
         .await
 }
+
+#[macro_export]
+macro_rules! icon {
+    ($name:literal) => {
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../icons/",
+            $name,
+            ".svg"
+        ))
+    };
+}

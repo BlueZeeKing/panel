@@ -191,27 +191,27 @@ impl Applet for Power {
                             button("Suspend")
                                 .on_press(Message::Suspend)
                                 .width(Length::Fill)
-                                .style(widget::button::text)
+                                .style(widget::button::ghost)
                                 .into(),
                             button("Lock")
                                 .on_press(Message::Lock)
                                 .width(Length::Fill)
-                                .style(widget::button::text)
+                                .style(widget::button::ghost)
                                 .into(),
                             button("Logout")
                                 .on_press(Message::Logout)
                                 .width(Length::Fill)
-                                .style(widget::button::text)
+                                .style(widget::button::ghost)
                                 .into(),
                             button("Shutdown")
                                 .on_press(Message::Shutdown)
                                 .width(Length::Fill)
-                                .style(widget::button::text)
+                                .style(widget::button::ghost)
                                 .into(),
                             button("Reboot")
                                 .on_press(Message::Reboot)
                                 .width(Length::Fill)
-                                .style(widget::button::text)
+                                .style(widget::button::ghost)
                                 .into(),
                         ])
                         .spacing(7),

@@ -13,8 +13,8 @@ use iced::{
         Space,
     },
     window::Id,
-    Alignment, Border, Element, Length, Limits, Padding, Point, Radius, Rectangle, Shadow, Size,
-    Subscription, Task,
+    Alignment, Border, Color, Element, Length, Limits, Padding, Point, Radius, Rectangle, Shadow,
+    Size, Subscription, Task, Vector,
 };
 use tokio::sync::mpsc::{channel, Sender};
 use tokio_stream::wrappers::ReceiverStream;
@@ -315,17 +315,14 @@ impl Applet for Volume {
                         button(get_icon(node.mute, node.volume).style(|theme, status| {
                             widget::svg::Style {
                                 color: Some(
-                                    widget::button::secondary(
-                                        theme,
-                                        widget::button::Status::Active,
-                                    )
-                                    .text_color,
+                                    widget::button::ghost(theme, widget::button::Status::Active)
+                                        .text_color,
                                 ),
                             }
                         }))
                         .padding(4)
                         .on_press(Message::SetMute(node.id, !node.mute))
-                        .style(widget::button::secondary)
+                        .style(widget::button::ghost)
                         .into(),
                         slider(0.0..=1.0, node.volume, |new_vol| {
                             Message::SetVolume(node.id, new_vol)
@@ -370,27 +367,17 @@ impl Applet for Volume {
                     Row::from_iter([
                         button(
                             svg(Handle::from_memory(if node.mute {
-                                include_bytes!("../icons/mic_off.svg").as_slice()
+                                applet::icon!("mic_off").as_slice()
                             } else {
-                                include_bytes!("../icons/mic.svg").as_slice()
+                                applet::icon!("mic").as_slice()
                             }))
                             .height(20)
                             .width(20)
-                            .style(|theme, status| {
-                                widget::svg::Style {
-                                    color: Some(
-                                        widget::button::secondary(
-                                            theme,
-                                            widget::button::Status::Active,
-                                        )
-                                        .text_color,
-                                    ),
-                                }
-                            }),
+                            .symbolic(true),
                         )
                         .padding(4)
                         .on_press(Message::SetMute(node.id, !node.mute))
-                        .style(widget::button::secondary)
+                        .style(widget::button::ghost)
                         .into(),
                         slider(0.0..=1.0, node.volume, |new_vol| {
                             Message::SetVolume(node.id, new_vol)
@@ -432,6 +419,7 @@ impl Applet for Volume {
                     })
                     .padding(10),
                 )
+                .apply_height_limit(false)
                 .on_bounds(Message::SetPopupSize)
                 .into(),
             )
@@ -515,17 +503,15 @@ impl Applet for Volume {
 
 fn get_icon<'a>(mute: bool, volume: f64) -> widget::Svg<'a> {
     svg(Handle::from_memory(if mute {
-        include_bytes!("../icons/volume_off.svg").as_slice()
+        applet::icon!("volume_off").as_slice()
     } else if volume > 2.0 / 3.0 {
-        include_bytes!("../icons/volume_up.svg").as_slice()
+        applet::icon!("volume_up").as_slice()
     } else if volume < 1.0 / 3.0 {
-        include_bytes!("../icons/volume_mute.svg").as_slice()
+        applet::icon!("volume_mute").as_slice()
     } else {
-        include_bytes!("../icons/volume_down.svg").as_slice()
+        applet::icon!("volume_down").as_slice()
     }))
-    .style(|theme: &iced::Theme, _| widget::svg::Style {
-        color: Some(theme.palette().text),
-    })
+    .symbolic(true)
     .height(20)
     .width(20)
 }
