@@ -180,7 +180,7 @@ impl<M> canvas::Program<M> for Battery {
             frame.fill(
                 &canvas::Path::rounded_rectangle(
                     Point::new(0.0, frame.center().y - HEIGHT / 2.0),
-                    Size::new(bounds.width - 2.0, HEIGHT),
+                    Size::new(bounds.width - 2.5, HEIGHT),
                     border::radius(3.0),
                 ),
                 bg,
@@ -189,7 +189,7 @@ impl<M> canvas::Program<M> for Battery {
             frame.fill(
                 &canvas::Path::rounded_rectangle(
                     Point::new(0.0, frame.center().y - HEIGHT / 2.0),
-                    Size::new((bounds.width - 2.0) * self.percentage / 100.0, HEIGHT),
+                    Size::new((bounds.width - 2.5) * self.percentage / 100.0, HEIGHT),
                     border::radius(3.0),
                 ),
                 fg,
@@ -197,8 +197,8 @@ impl<M> canvas::Program<M> for Battery {
 
             frame.fill(
                 &canvas::Path::rounded_rectangle(
-                    Point::new(bounds.width - 1.0, frame.center().y - HEIGHT / 2.0 * 0.5),
-                    Size::new(1.0, HEIGHT * 0.5),
+                    Point::new(bounds.width - 1.5, frame.center().y - HEIGHT / 2.0 * 0.5),
+                    Size::new(1.5, HEIGHT * 0.5),
                     border::radius(1),
                 ),
                 if self.percentage == 100.0 { fg } else { bg },
