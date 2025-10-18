@@ -30,6 +30,8 @@ impl<'a, Message> canvas::Program<Message> for HyprlandRenderer<'a> {
             let mut x = frame.height() / 2.0;
             let y = frame.height() / 2.0;
 
+            let global_min = *self.state.workspaces.keys().min().unwrap();
+
             let (min, max) = self
                 .state
                 .monitors
@@ -39,6 +41,8 @@ impl<'a, Message> canvas::Program<Message> for HyprlandRenderer<'a> {
                 .fold((i32::MAX, i32::MIN), |(min, max), value| {
                     (min.min(*value), max.max(*value))
                 });
+
+            let min = if global_min == min { 1 } else { min };
 
             for workspace in (min..=max)
                 .filter(|id| {

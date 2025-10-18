@@ -27,6 +27,7 @@ type Left = (power_applet::Power, hyprland_applet::Hyprland);
 type Center = time_applet::Time;
 type Right = (
     tray_applet::App,
+    inhibit_applet::Inhibit,
     volume_applet::Volume,
     battery_applet::Battery,
 );
@@ -89,7 +90,7 @@ impl Program for State {
                             id,
                             layer: Layer::Top,
                             keyboard_interactivity: KeyboardInteractivity::OnDemand,
-                            pointer_interactivity: true,
+                            input_zone: None,
                             anchor: Anchor::TOP | Anchor::LEFT | Anchor::RIGHT,
                             output: IcedOutput::Output(wl_output),
                             namespace: "blueish".to_string(),

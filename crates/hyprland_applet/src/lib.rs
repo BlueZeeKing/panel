@@ -236,6 +236,8 @@ impl Applet for Hyprland {
         window: iced::window::Id,
         monitor_name: &'a str,
     ) -> Element<'a, Self::Message, iced::Theme, iced::Renderer> {
+        let global_min = *self.data.workspaces.keys().min().unwrap();
+
         let (min, max) = self
             .data
             .monitors
@@ -245,6 +247,8 @@ impl Applet for Hyprland {
             .fold((i32::MAX, i32::MIN), |(min, max), value| {
                 (min.min(*value), max.max(*value))
             });
+
+        let min = if global_min == min { 1 } else { min };
 
         let num_workspaces = (min..=max)
             .filter(|id| {

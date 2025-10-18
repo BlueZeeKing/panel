@@ -114,7 +114,7 @@ impl Applet for Power {
             }),
             Message::Shutdown => Task::future(async {
                 tokio::process::Command::new("systemctl")
-                    .arg("shutdown")
+                    .arg("poweroff")
                     .spawn()
                     .unwrap();
                 Message::Nop

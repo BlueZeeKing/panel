@@ -10,7 +10,7 @@ members = [
   "crates/time_applet",
   "crates/volume_applet",
   "crates/tray_applet",
-  "crates/widgets",
+  "crates/widgets", "crates/inhibit_applet",
 ]
 
 [workspace.dependencies]
